@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroSocial</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>🇪🇺 EuroSocial</h1>
+            <p>Connecting the Continent</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="create-post">
+            <h2>Create a Post</h2>
+            <form action="{{ url_for('create_post') }}" method="POST">
+                <div class="form-group">
+                    <label for="user_id">Posting as:</label>
+                    <select name="user_id" id="user_id" required>
+                        <option value="" disabled selected>Select a user...</option>
+                        {% for user in users %}
+                            <option value="{{ user.id }}">{{ user.username }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea name="content" id="content" rows="4" placeholder="What's happening in Europe?" required></textarea>
+                </div>
+                <button type="submit" class="btn">Post</button>
+            </form>
+        </section>
+
+        <section class="feed">
+            <h2>Recent Posts</h2>
+            {% if posts %}
+                {% for post in posts %}
+                    <article class="post">
+                        <div class="post-header">
+                            <span class="username">{{ post.username }}</span>
+                            <span class="timestamp">{{ post.timestamp }}</span>
+                        </div>
+                        <div class="post-content">
+                            <p>{{ post.content }}</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>No posts yet. Be the first to share something!</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
