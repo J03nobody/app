@@ -1,0 +1,18 @@
+name = "exebone-app-proxy"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Routes: intercept /app and all sub-paths on your zone
+# Replace YOUR_ZONE_ID with the Zone ID from your Cloudflare dashboard
+# (Dashboard → exebone.com → Overview → Zone ID)
+[[routes]]
+pattern = "exebone.com/app*"
+zone_id = "YOUR_ZONE_ID"
+
+# Environment variables
+# Option A: set here (committed, non-secret)
+# [vars]
+# GCP_BACKEND_URL = "https://your-service-abc123-uc.a.run.app"
+
+# Option B: set as a secret (recommended, not stored in code):
+#   wrangler secret put GCP_BACKEND_URL
